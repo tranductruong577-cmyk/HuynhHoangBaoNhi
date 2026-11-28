@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="love.css">
+    <script src="../music.js" defer></script>
+    <title>Gửi em 💗</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="wrapper">
+        <!-- <img src="../thư love.png" alt=""> -->
+        <div class="formInput">
+            
+            <div class="boxHands">
+                <div class="handsCat">
+                    <img src="../image/handsCat.png" alt="">
+                </div>
+                <h1>Welcome</h1>
+            </div>
+            <div class="boxSlider">
+                    <div class="listSlider">
+                        <div class="slider">
+                            <img src="../image/love1.jpg" alt="">
+                        </div>
+                        <div class="slider">
+                            <img src="../image/love2.png" alt="">
+                        </div>
+                    </div>
+                <div class="left">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </div>
+                <div class="right">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </div>
+            <div class="boxHandsInput">
+                <div class="handsCatImgInput">
+                    <img src="../image/handsCat.png" alt="">
+                </div>
+                <input type="text" id="inputField" placeholder="Nhập tên..." readonly>
+            </div>
+            <div class="buttonLove">
+                <div class="cricleBtn"></div>
+                <div class="button"></div>
+            </div>
+        </div>
+        <div class="boxLine">
+            <div class="boxCar">
+                <img src="../image/car.gif" alt="">
+            </div>
+            <div class="boxHeart">
+                <div class="heart1"></div>
+                <div class="heart2"></div>
+                <div class="heart3"></div>
+                <div class="heart4"></div>
+                <div class="heart5"></div>
+                <div class="heart6"></div>
+            </div>
+            <div class="ground-line">
+                <div>
+                    <span class="line1"></span>
+                    <span class="line2"></span>
+                    <span class="line3"></span>
+                    <span class="line4"></span>
+                    <span class="line5"></span>
+                    <span class="line1"></span>
+                    <span class="line2"></span>
+                    <span class="line3"></span>
+                    <span class="line4"></span>
+                    <span class="line5"></span>
+                </div>
+              </div>
+        </div>
+    </div>
+    <div class="letterHint" id="letterHint">Chạm vào lá thư đang rơi để mở 💌</div>
+
+    <div class="loadingLove">
+        <div class="rhombus">
+            <div class="circle1"></div>
+            <div class="circle2"></div>
+        </div>
+    </div>
+
+    <div class="wrapperLetterForm">
+        <div class="boxLetter">
+            <i class="fa-solid fa-xmark"></i>
+            <div class="formLetter">
+                <div class="heartLetter">
+                    <div class="heartLetterItem"></div>
+                </div>
+                <div class="heartLetter">
+                    <div class="heartLetterItem"></div>
+                </div>
+                
+                <div class="wrapperLetter">
+                    <div class="giftbox">
+                        <div class="img">
+                            <img src="../image/giftbox.png" alt="">
+                        </div>
+                    </div>
+                    <div class="textLetter">
+                        <h2></h2>
+                        <p class="contentLetter"></p>
+                        <div class="pager">
+                            <button type="button" class="pagerBtn pagerPrev" aria-label="Trang trước">&#8249;</button>
+                            <span class="pagerInfo">1 / 1</span>
+                            <button type="button" class="pagerBtn pagerNext" aria-label="Trang sau">&#8250;</button>
+                        </div>
+                        <div class="heartAnimation">
+                            <img src="../image/heartAnimation.gif" alt="">
+                        </div>
+                    </div>
+                    <div class="mewmew1">
+                        <img src="../image/mewmew.gif" alt="">
+                    </div>
+                    <div class="mewmew2">
+                        <img src="../image/mewmew.gif" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="before"></div>
+        </div>
+    </div>
+</body>
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
+<script>
+    $(window).on('load', function(event){
+    $('body').removeClass('preloading');
+    $('.loadingLove').delay(1000).fadeOut('fast');
+
+        
+    function getHeart(e){
+        let ele = document.createElement("div");
+        ele.className = "element"
+        document.querySelector("body").prepend(ele)
+        ele.style.left = e.clientX + 'px';
+        ele.style.top = e.clientY -10 +'px';
+        setTimeout(()=>{
+            let text = document.querySelectorAll(".element")[0],
+            directionX = Math.random() < .5 ? -1 : 1,
+            directionY = Math.random() < .5 ? -1 : 1
+
+            text.style.left = parseInt(text.style.left) - (directionX * (Math.random() * 100)) + 'px';
+            text.style.top = parseInt(text.style.top) - (directionY * (Math.random() * 100)) + 'px';
+            text.style.opacity = 0;
+            text.style.transform = 'scale(0.4)'
+            text.innerHTML = "💗"
+            text.style.zIndex = "100"
+
+            setTimeout(()=>{
+                ele.remove()
+            },1000)
+        },10)
+    }
+    document.onmousemove = function(e){
+        getHeart(e)
+    }
+    document.onclick = function(e){
+        let ele = document.createElement("div");
+        ele.className = "heartRain"
+        document.querySelector("body").prepend(ele);
+        ele.style.left = e.clientX -10 + 'px';
+        ele.style.top = e.clientY -10 +'px';
+        ele.innerHTML = "💗"
+        setTimeout(()=>{
+            ele.style.top = "calc(85% - 25px)"
+        },100)
+        setTimeout(()=>{
+            ele.style.opacity = 0
+        },3000)
+        setTimeout(()=>{
+            ele.remove()
+        },4000)
+    }
+    document.onmousedown = (e)=>{
+        getHeart(e)
+    }
+
+    const inputField = document.getElementById('inputField');
+    const textToType = "Huỳnh Hoàng Bảo Nhi";
+
+    // thu ô nhập tên lại vừa khít với tên (đo bằng đúng font đang dùng)
+    function fitInputToName(){
+        const cs = getComputedStyle(inputField);
+        const probe = document.createElement('span');
+        probe.textContent = textToType;
+        probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;' +
+            'font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight +
+            ';font-style:' + cs.fontStyle + ';letter-spacing:' + cs.letterSpacing;
+        document.body.appendChild(probe);
+        const textW = probe.getBoundingClientRect().width;
+        probe.remove();
+        const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+        inputField.style.width = Math.ceil(textW + pad + 4) + 'px';
+    }
+    fitInputToName();
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitInputToName); // đo lại khi font chữ viết tay tải xong
+    }
+    const typingSpeed = 100; // milliseconds per character
+
+    let charIndex = 0;
+    function typeText() {
+        if (charIndex < textToType.length) {
+            inputField.value += textToType.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeText, typingSpeed);
+        }
+        if(inputField.value.length == textToType.length){
+            setTimeout(()=>{
+                document.querySelector(".buttonLove").style.transform = "translateY(0%)";
+                document.querySelector(".cricleBtn").style.transform = "scale(0.1)"
+            },1000)
+            setTimeout(()=>{
+                document.querySelector(".cricleBtn").style.transform = "scale(1)"
+                document.querySelector(".cricleBtn").innerHTML = "💗"
+            },2000)
+            setTimeout(()=>{
+                document.querySelector(".buttonLove").style.width = "120px"
+                document.querySelector(".button").style.transform = "translateX(25px)"
+            },2500)
+            setTimeout(()=>{
+                document.querySelector(".button").style.width = "calc(100% - 25px)"
+                document.querySelector(".button").style.height = "10px"
+            },3000)
+            setTimeout(()=>{
+                document.querySelector(".button").style.height = "30px"
+            },3500)
+            setTimeout(()=>{
+                document.querySelector(".button").innerHTML = "Nhận thư"
+            },4000)
+        }
+    }
+
+    setTimeout(()=>{
+        typeText();
+    }, 11500)
+    });
+
+    // .textLetter text h2
+    let indexText = 0;
+    let textLetter = document.querySelector('.textLetter h2');
+    const textLetterH2 = "My dear,";
+    let timoutTextLetter;
+
+    function textCharLetter(){
+        if (indexText < textLetterH2.length) {
+            textLetter.textContent += textLetterH2[indexText];
+            indexText++;
+            setTimeout(indexText, 100);
+        }
+        else{
+            clearInterval(timoutTextLetter);
+            setTimeout(()=>{
+                funcTimeoutLetterContent()
+            },500)
+        }
+    }
+    function funcTimeoutLetter(){
+        indexText = 0; // Reset indexText
+        textLetter.textContent = ''; // Xóa nội dung hiện tại của textLetter
+        clearInterval(timoutTextLetter);
+        timoutTextLetter =  setInterval(()=>{
+                textCharLetter();
+            }, 200)
+    }
+
+    // =====================================================================
+    // NỘI DUNG THƯ - sửa chữ ở đây. Mỗi dòng trong danh sách là 1 đoạn văn.
+    // Thư tự động chia thành nhiều trang cho vừa khung, không cần chia tay.
+    // Dùng "\n" để xuống dòng trong cùng 1 đoạn (ví dụ phần chữ ký ở cuối).
+    // =====================================================================
+    const LETTER_PARAGRAPHS = [
+        "Cục vàng ơi, anh biết là 2 đứa mình chỉ mới bên cạnh nhau được 8 ngày, khoảng thời gian có lẽ chưa đủ dài để hiểu hết về một con người nhưng anh muốn em biết rằng, tình cảm anh dành cho em là thật lòng. Anh thương em, thương cả những điều em thể hiện ra bên ngoài lẫn những góc nhỏ trong tâm hồn mà có lẽ em vẫn thường giấu kín.",
+        "Anh biết mỗi khi buồn hay gặp chuyện không vui, em thường chọn cách ở một mình. Có lẽ em đã quen với việc tự mình đối diện, tự mình chịu đựng và tự mình vượt qua mọi thứ. Nhưng em à, từ giờ nếu có thể, hãy cho anh được chia sẽ cùng em nhé. Em không cần lúc nào cũng phải tỏ ra mạnh mẽ, cũng chẳng cần phải giấu đi những nỗi buồn hay những điều khiến em mệt mỏi. Khi vui, anh muốn là người cùng em chia sẻ niềm vui; khi buồn, anh mong mình là người em có thể tìm đến, để em được thoải mái nói ra mọi điều mà chẳng cần phải đắn đo hay lo lắng.",
+        "Anh không dám hứa rằng cuộc sống sau này sẽ chẳng còn những ngày giông bão, cũng không thể hứa sẽ giải quyết được tất cả mọi vấn đề thay em. Nhưng anh có thể hứa rằng, Anh sẽ luôn cố gắng để san sẻ những gánh nặng, cùng em vượt qua khó khăn, cùng em vun đắp những điều tốt đẹp và trở thành một điểm tựa đủ vững vàng để em có thể an tâm dựa vào mỗi khi mỏi mệt.",
+        "Anh không muốn em phải đánh mất sự độc lập hay những khoảng trời riêng của mình. Anh chỉ mong rằng trong thế giới của em, sẽ có thêm một người luôn sẵn lòng lắng nghe, thấu hiểu, bao dung và thương em bằng tất cả sự chân thành.",
+        "Anh biết niềm tin không thể có được chỉ bằng vài lời nói, mà cần thời gian và những hành động thực tế để chứng minh. Vì vậy, anh không mong em phải tin anh ngay lập tức. Anh chỉ mong mình có đủ thời gian để chứng minh rằng anh nghiêm túc với tình cảm này.",
+        "Anh đang chán đời, rồi tự nhiên 1 ngày đẹp trời em xuất hiện. Giờ Anh vừa yêu đời lại vừa yêu em nữa. Cảm ơn em vì đã xuất hiện trong cuộc sống của anh.",
+        "Luv you, bae !!!\nTrần Đức Trường → Huỳnh Hoàng Bảo Nhi"
+    ];
+    const TYPING_SPEED = 28; // mili-giây mỗi chữ (số nhỏ = gõ nhanh hơn)
+    const KEEP_LAST_PARAGRAPHS = 2; // số đoạn cuối luôn nằm chung 1 trang (lời kết + chữ ký) nếu vừa
+
+    let textLetterContent = document.querySelector('.contentLetter');
+    const pagerPrev = document.querySelector('.pagerPrev');
+    const pagerNext = document.querySelector('.pagerNext');
+    const pagerInfo = document.querySelector('.pagerInfo');
+
+    // tách thư thành các câu để ngắt trang cho đẹp
+    const letterTokens = [];
+    LETTER_PARAGRAPHS.forEach((para, pi) => {
+        para = para.normalize('NFC');
+        const sentences = para.indexOf('\n') !== -1 ? [para] : (para.match(/[^.!?]+[.!?]*\s*/g) || [para]);
+        sentences.forEach((s, si) => {
+            // glue = true: câu này nên đi cùng câu trước nó (không tách sang trang riêng)
+            const glue = pi >= LETTER_PARAGRAPHS.length - KEEP_LAST_PARAGRAPHS && !(pi === LETTER_PARAGRAPHS.length - KEEP_LAST_PARAGRAPHS && si === 0);
+            letterTokens.push({ text: s.replace(/\s+$/, ''), sep: si === 0 ? (pi === 0 ? '' : '\n\n') : ' ', glue: glue });
+        });
+    });
+
+    let pages = [];          // [{text, first}]
+    let pageIndex = 0;
+    let typingTimer = null;
+    let typing = false;
+    let typedSpan = null, restSpan = null;
+
+    // đo xem mỗi trang chứa được bao nhiêu chữ với cỡ chữ + khung hiện tại
+    function buildPages(){
+        const box = textLetterContent;
+        const avail = box.clientHeight;
+        if (avail < 40) { pages = [{ text: LETTER_PARAGRAPHS.join('\n\n'), first: 0 }]; return; }
+        const probe = document.createElement('div');
+        probe.className = 'contentLetter';
+        probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;flex:none;height:auto;overflow:visible;left:0;top:0;width:' + box.offsetWidth + 'px';
+        box.parentNode.appendChild(probe);
+        const joinTokens = (a, b) => {
+            let s = '';
+            for (let k = a; k < b; k++) s += (k === a ? '' : letterTokens[k].sep) + letterTokens[k].text;
+            return s;
+        };
+        pages = [];
+        let first = 0;
+        for (let i = 0; i < letterTokens.length; i++) {
+            probe.textContent = joinTokens(first, i + 1);
+            if (probe.scrollHeight > avail && i > first) {
+                // trang đầy: ngắt trước câu i, nhưng nếu câu i phải đi cùng câu trước thì lùi ngắt về đầu nhóm
+                let brk = i;
+                while (brk > first + 1 && letterTokens[brk].glue) brk--;
+                if (letterTokens[brk].glue) brk = i; // cả trang là 1 nhóm -> đành ngắt tại i
+                pages.push({ text: joinTokens(first, brk), first: first });
+                first = brk;
+                i = brk - 1; // đo lại từ đầu trang mới
+                continue;
+            }
+        }
+        pages.push({ text: joinTokens(first, letterTokens.length), first: first });
+        probe.remove();
+    }
+
+    function updatePager(){
+        pagerInfo.textContent = (pageIndex + 1) + ' / ' + pages.length;
+        pagerPrev.disabled = pageIndex === 0;
+        pagerNext.disabled = pageIndex >= pages.length - 1;
+    }
+
+    function finishTyping(){
+        clearInterval(typingTimer);
+        typing = false;
+        if (typedSpan) { typedSpan.textContent = pages[pageIndex].text; restSpan.textContent = ''; }
+    }
+
+    // hiện 1 trang; animate=true thì gõ từng chữ (phần chưa gõ vẫn chiếm chỗ nên chữ không bị nhảy dòng)
+    function showPage(i, animate){
+        clearInterval(typingTimer);
+        pageIndex = i;
+        const full = pages[i].text;
+        textLetterContent.textContent = '';
+        typedSpan = document.createElement('span');
+        restSpan = document.createElement('span');
+        restSpan.style.visibility = 'hidden';
+        textLetterContent.appendChild(typedSpan);
+        textLetterContent.appendChild(restSpan);
+        textLetterContent.scrollTop = 0;
+        updatePager();
+        if (!animate) { typedSpan.textContent = full; typing = false; return; }
+        typing = true;
+        let n = 0;
+        restSpan.textContent = full;
+        typingTimer = setInterval(() => {
+            n++;
+            typedSpan.textContent = full.slice(0, n);
+            restSpan.textContent = full.slice(n);
+            if (n >= full.length) { clearInterval(typingTimer); typing = false; }
+        }, TYPING_SPEED);
+    }
+
+    pagerNext.addEventListener('click', function(){
+        if (pageIndex < pages.length - 1) showPage(pageIndex + 1, true);
+    });
+    pagerPrev.addEventListener('click', function(){
+        if (pageIndex > 0) showPage(pageIndex - 1, false);
+    });
+    // chạm vào chữ khi đang gõ -> hiện đủ cả trang ngay
+    textLetterContent.addEventListener('click', function(){
+        if (typing) finishTyping();
+    });
+
+    // xoay ngang/dọc hoặc đổi cỡ cửa sổ -> chia lại trang, giữ nguyên chỗ đang đọc
+    let resizeTimer;
+    window.addEventListener('resize', function(){
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function(){
+            if (!pages.length || $(".wrapperLetterForm").css('display') === 'none') return;
+            const firstToken = pages[pageIndex].first;
+            buildPages();
+            let idx = 0;
+            pages.forEach((pg, k) => { if (pg.first <= firstToken) idx = k; });
+            showPage(idx, false);
+        }, 200);
+    });
+
+    function funcTimeoutLetterContent(){
+        if ($(".wrapperLetterForm").css('display') === 'none') return; // thư đã đóng
+        buildPages();
+        showPage(0, true);
+    }
+    //end 
+    document.querySelector(".boxSlider .right").addEventListener("click", function(){
+        var slider = document.querySelectorAll(".slider")
+        document.querySelector(".listSlider").appendChild(slider[0])
+    })
+    document.querySelector(".boxSlider .left").addEventListener("click", function(){
+        var slider = document.querySelectorAll(".slider")
+        document.querySelector(".listSlider").prepend(slider[slider.length -1])
+    })
+
+    document.querySelector(".buttonLove").addEventListener("click", function(){
+        document.getElementById("letterHint").classList.add("visible");
+        let timeout = setInterval(()=>{
+            var letters = document.createElement("div");
+            letters.className = "letters"
+            letters.innerHTML = '<img src="../image/letters.png" alt="">';
+            document.querySelector("body").prepend(letters)
+            let left = Math.floor(Math.random() * Math.max(window.innerWidth - 65, 0));
+            let rotate = Math.floor(Math.random() * 360);
+            letters.style.left = left + "px";
+            letters.style.top = "-10%";
+            letters.style.transform = `rotate(${rotate}deg)`;
+            setTimeout(()=>{
+                letters.style.top = "100%";
+            },1000)
+            setTimeout(()=>{
+                letters.remove()
+            },11000)
+            document.querySelectorAll(".letters").forEach((item)=>{
+                item.addEventListener("click", function(){
+                    clearInterval(timeout)
+                    document.getElementById("letterHint").classList.remove("visible");
+                    $(".wrapperLetterForm").fadeIn()
+                    funcTimeoutLetter();
+                    
+                })
+            })
+        },500)
+    })
+
+    document.querySelector(".fa-xmark").addEventListener("click", function(){
+        clearInterval(typingTimer);
+        clearInterval(timoutTextLetter);
+        typing = false;
+        textLetterContent.textContent = ''; // Xóa nội dung hiện tại của textLetter
+        $(".wrapperLetterForm").fadeOut()
+    })
+</script>
+</html>
