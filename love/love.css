@@ -1,0 +1,986 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Roboto:wght@500&display=swap');
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html, body{
+    overflow: hidden;
+    height: 100%;
+    overscroll-behavior: none;
+}
+body{
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+}
+.wrapper{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh; /* điện thoại: không bị thanh địa chỉ che */
+    overflow: hidden;
+}
+.formInput{
+    position: absolute;
+    top: -100%;
+    width: 40%;
+    width: max(40%, min(88vw, 400px)); /* không để thẻ quá nhỏ trên màn hình hẹp/ngang */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #EA4C89;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 70;
+    border-radius: 20px;
+    transition: 1s;
+    overflow: hidden;
+    padding-bottom: 10px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    animation: formInput 1s 3s forwards;
+}
+@keyframes formInput {
+    0%{
+        top: -100%;
+    }
+    100%{
+        top: 20px;
+    }
+}
+.formInput::before{
+    position: absolute;
+    content: '';
+    width: 8px;
+    height: 40px;
+    background: #EA4C89;
+    top: -30px;
+    left: 20%;
+    z-index: -10;
+}
+.formInput::after{
+    position: absolute;
+    content: '';
+    width: 8px;
+    height: 40px;
+    background: #EA4C89;
+    top: -30px;
+    right: 20%;
+    z-index: -1;
+}
+.boxHands{
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    top: -40%;
+    animation: handsCat 1s 4s forwards ease-in;
+}
+@keyframes handsCat{
+    0%{
+        top: -40%;
+    }
+    100%{
+        top: 0px;
+    }
+}
+.formInput .handsCat{
+    position: absolute;
+    transform: rotate(180deg);
+    width: 80px;
+    top: -60px;
+    animation: hands 1s 5s forwards ease-in-out;
+}
+@keyframes hands{
+    0%{
+        top: -60px;
+    }
+    50%,100%{
+        top: -150px;
+    }
+}
+.handsCat img{
+    width: 100%;
+}
+.boxHands h1{
+    transform: rotate(20deg);
+    transform-origin: top left;
+    padding-top: 5px;
+    color: #fff;
+    font-size: 50px;
+    font-family: 'Dancing Script', cursive;
+    animation: textHand 1.5s 6s forwards ease-in;
+}
+@keyframes textHand{
+    0%{
+        transform: rotate(20deg);
+        transform-origin: top left;
+    }
+    20%,100%{
+        transform: rotate(0deg);
+        transform-origin: top left;
+    }
+}
+.boxSlider{
+    position: relative;
+    margin-top: 70px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    transition: 1s;
+    animation: boxSlider 1s 8s forwards ease-out;
+}
+@keyframes boxSlider {
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+.boxSlider .left, .boxSlider .right{
+    position: absolute;
+    top: 50%;
+    color: #fff;
+    transform: translateY(-50%);
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 50;
+}
+.left{
+    left: min(100px, calc(50% - 140px)); /* luôn nằm ngoài ảnh */
+}
+.right{
+    right: min(100px, calc(50% - 140px));
+}
+
+.listSlider{
+    position: relative;
+    width: 200px;
+    height: 100px;
+    display: flex;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.listSlider .slider{
+    width: 100%;
+    flex: 0 0 100%;
+    position: relative;
+    transition: 0.5s;
+}
+.listSlider img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.boxHandsInput{
+    display: flex;
+    position: relative;
+    top: 15px;
+    right: -200%;
+    width: fit-content; /* ô tên chỉ rộng vừa đủ tên, tự nằm giữa thẻ */
+    max-width: 94%;
+    animation: boxInputHands 1s 9s forwards ease-in;
+}
+@keyframes boxInputHands{
+    0%{
+    right: -200%;
+    }
+    60%,100%{
+        right: 0%;
+    }
+}
+.boxHandsInput input{
+    width: 220px; /* JS sẽ chỉnh lại đúng bằng độ rộng của tên */
+    max-width: 100%;
+    height: 30px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    padding: 0px 10px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    z-index: 11;
+    opacity: 0;
+    animation: boxSlider 1s 9s forwards ease-out;
+}
+
+.boxHandsInput .handsCatImgInput{
+    position: absolute;
+    width: 80px;
+    transform: rotate(270deg);
+    top: -140%;
+    right: -30px;
+    z-index: 100;
+    animation: imgHandInput 1s 10s forwards ease-in-out;
+}
+@keyframes imgHandInput {
+    0%{
+    right: -30px;
+    }
+    70%,100%{
+        right: -100%;
+    }
+}
+.boxHandsInput .handsCatImgInput img{
+    width: 100%;
+}
+.buttonLove{
+    display: flex;
+    position: relative;
+    margin-top: 25px;
+    align-items: center;
+    transform: translateY(-100%);
+    z-index: 10;
+    width: 35px;
+    transition: 0.5s;
+}
+.buttonLove .cricleBtn{
+    width: 40px;
+    height: 40px;
+    background: #ffb7e4;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transform: scale(0);
+    transition: 0.5s;
+    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px,
+                inset rgb(255, 255, 255,0.8) 1.95px 1.95px 2.6px,
+                inset rgba(0, 0, 0, 0.2) -1.95px -1.95px 2.6px;
+}
+.buttonLove .button{
+    position: absolute;
+    outline: none;
+    width: 0px;
+    height: 0px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.5s;
+    z-index: 9;
+    background: #FD89C3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-family: 'Roboto', sans-serif;
+    user-select: none;
+    color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px,
+                inset rgb(255, 255, 255,0.8) 1.95px 1.95px 2.6px,
+                inset rgba(0, 0, 0, 0.2) -1.55px -1.55px 2.6px;
+}
+.buttonLove .button:hover{
+    background: #ff9fda;
+}
+.boxCar{
+    position: absolute;
+    bottom: 15%;
+    transform: translateX(-400px);
+    z-index: 2;
+    animation: car 4s 1s forwards, car1 2s 5s forwards;
+}
+.boxCar img{
+    width: 350px;
+}
+@keyframes car{
+    0%{
+        transform: translateX(-400px);
+    }
+    50%,100%{
+        transform: translateX(150px);
+    }
+}
+.boxHeart{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    animation:  heartX 4s 1s forwards;
+}
+/* @keyframes car1 {
+    0%{
+        transform: translateX(150px);
+    }
+    100%{
+        transform: translateX(1000px);
+    }
+} */
+.heart1,.heart2,.heart3, .heart4, .heart5, .heart6{
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: rgb(255, 62, 65);
+    transform: scale(0.2) rotate(45deg);
+    bottom: 20%;
+    left: 450px;
+    z-index: 1;
+}
+.heart1{
+    animation:love1 4s infinite ease-in 1s;
+}
+.heart2{
+    animation: love2 3s infinite ease-in 2s;
+}
+.heart3{
+    animation: love2 5s infinite ease-in 1.5s;
+}
+.heart4{
+    animation: love1 2s infinite ease-in 2s;
+}
+.heart5{
+    animation: love1 2.3s infinite ease-in 0.5s;
+}
+.heart5{
+    animation: love2 2.5s infinite ease-in 1.5s;
+}
+.heart1::before, .heart2::before,
+.heart3::before,.heart4::before, .heart5::before, .heart6::before{
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 100%;
+    background-color: rgb(255, 62, 65);
+    left: -50%;
+    border-radius: 50%;
+}
+.heart1::after, .heart2::after,
+.heart3::after, .heart4::after, .heart5::after, .heart6::after{
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 100%;
+    background-color: rgb(255, 62, 65);
+    top: -50%;
+    border-radius: 50%;
+}
+@keyframes love1{
+    0%{
+        opacity: 0;
+        transform: scale(0.3) rotate(0deg) translate3d(40px, 0, 0);
+    }
+    50%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+        transform: scale(0.9) rotate(-15deg) translate3d(-20px, -300px, 0);
+    }
+}
+@keyframes love2{
+    0%{
+        opacity: 0;
+        transform: scale(0.2) rotate(10deg) translate3d(50px, 0, 0);
+    }
+    50%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+        transform: scale(0.7) rotate(5deg) translate3d(-20px, -250px, 0);
+    }
+}
+@keyframes heartX {
+    0%{
+        left: -500px;
+    }
+    50%,100%{
+        left: 0px;
+    }
+}
+.boxLine{
+    position: relative;
+    width: 1000px;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: auto;
+    overflow: hidden;
+    z-index: 50;
+}
+.ground-line {
+    width: 100%;
+    position: absolute;
+    bottom: 15%;
+    left: 0;
+    overflow: hidden;
+    height: 6px;
+}
+.ground-line div {
+    width: 2000px;
+    font-size: 0;
+    animation: roadLine 3s infinite linear;
+}
+.ground-line .line1 {
+    width: 80px;
+}
+.ground-line .line2 {
+    width: 300px;
+}
+.ground-line .line3 {
+    width: 40px;
+}
+.ground-line .line4 {
+    width: 200px;
+}
+.ground-line .line5 {
+    width: 280px;
+}
+.ground-line span {
+    height: 6px;
+    display: inline-block;
+    background-color: #4b1a61;
+    -webkit-border-radius: 6px;
+    -moz-border-radius: 6px;
+    border-radius: 6px;
+    vertical-align: bottom;
+    margin-right: 20px;
+}
+@keyframes roadLine{
+    0% {
+        -webkit-transform: translate(0, 0);
+        -moz-transform: translate(0, 0);
+        transform: translate(0, 0);
+    }
+    
+    100% {
+        -webkit-transform: translate(-1000px, 0);
+        -moz-transform: translate(-1000px, 0);
+        transform: translate(-1000px, 0);
+    }
+}
+/* .ground-line::before{
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, transparent 0, transparent 30%, #333 30%, #333 100%);
+    background-size: 70px;
+} */
+.loadingLove{
+    position: absolute;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background-color: #fff;
+}
+.rhombus {
+    border-radius: 10px;
+    height: 75px;
+    width: 75px;
+}
+
+.rhombus:before {
+    content: "";
+    position: absolute;
+    background: #EA4C89;
+    height: 40px;
+    width: 40px;
+    z-index: 0;
+    margin-top: 15px;
+    margin-left: 15px;
+    transform: rotate(45deg);
+}
+
+.rhombus .circle1 {
+    content: "";
+    position: absolute;
+    background: #EA4C89;
+    height: 40px;
+    width: 40px;
+    z-index: 1;
+    border-radius: 50%;
+    animation-duration: 2s;
+    animation-name: change1;
+    animation-iteration-count: infinite;
+    /*animation-direction: alternate;*/
+}
+
+.rhombus .circle2 {
+    content: "";
+    position: absolute;
+    background: #EA4C89;
+    height: 40px;
+    width: 40px;
+    z-index: 1;
+    margin-left: 30px;
+    border-radius: 50%;
+    animation-duration: 2s;
+    animation-name: change2;
+    animation-iteration-count: infinite;
+    /*animation-direction: alternate;*/
+}
+@keyframes change1 {
+    0%,
+    25% {
+        margin-top: 0px;
+        margin-left: 0px;
+    }
+    50%,
+    75% {
+        margin-top: 30px;
+        margin-left: 30px;
+    }
+}
+
+@keyframes change2 {
+    25%,
+    50% {
+        margin-top: 30px;
+        margin-left: 0px;
+    }
+    75%,
+    100% {
+        margin-top: 0px;
+        margin-left: 30px;
+    }
+}
+.element, .heartRain{
+    position: absolute;
+    pointer-events: none;
+    transition: 1s;
+}
+.letters{
+    position: absolute;
+    width: 65px;
+    transition: 10s ease-in-out;
+    cursor: pointer;
+    z-index: 1000;
+}
+.letters img{
+    width: 100%;
+}
+.wrapperLetterForm{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+}
+.boxLetter{
+    --letter-w: min(860px, 94vw);
+    --letter-h: min(540px, 88vh);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.boxLetter .formLetter{
+    position: relative;
+    width: var(--letter-w);
+    height: var(--letter-h);
+    background-color: #FFEBEB;
+    border-radius: 20px;
+    z-index: 100;
+    padding: 20px 15px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.formLetter .wrapperLetter{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 2px dashed #FF6666;
+    border-radius: inherit;
+    display: flex;
+}
+.boxLetter .before{
+    position: absolute;
+    width: var(--letter-w);
+    height: var(--letter-h);
+    background: #fff;
+    transform: rotate(-15deg);
+    border-radius: 20px;
+    z-index: 10;
+}
+.formLetter .heartLetter{
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #FFEBEB;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+.heartLetter .heartLetterItem{
+    position: relative;
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    background: #FF6666;
+}
+.heartLetter:first-child{
+    right: 5px;
+    top: 10px;
+}
+.heartLetter:nth-child(2){
+    left: 5px;
+    bottom: 10px;
+}
+.heartLetterItem::before, .heartLetterItem::after{
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: inherit;
+}
+.heartLetterItem::before{
+    top: -50%;
+}
+.heartLetterItem::after{
+    left: -50%;
+}
+.giftbox{
+    position: relative;
+    width: 34%;
+    height: 100%;
+}
+.giftbox .img{
+    position: absolute;
+    width: 180px;
+    bottom: -10px;
+    left: 50px;
+    z-index: 100;
+}
+.giftbox img{
+    width: 100%;
+}
+.textLetter{
+    position: relative;
+    width: 66%;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    user-select: none;
+    min-height: 0;
+    overflow-y: auto; /* lời nhắn dài hơn khung thì cuộn, không tràn ra ngoài */
+    scrollbar-width: none;
+}
+.textLetter::-webkit-scrollbar{
+    display: none;
+}
+.textLetter h2{
+    flex: none;
+    margin-top: 20px;
+    font-size: 30px;
+    line-height: 1.25;
+    min-height: 1.25em; /* giữ chỗ cố định kể cả khi chưa gõ chữ */
+    font-family: 'Dancing Script', cursive;
+}
+.textLetter .contentLetter{
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto; /* an toàn: nếu có trang nào dài hơn khung thì cuộn được */
+    scrollbar-width: none;
+    font-size: 20px;
+    line-height: 1.3;
+    white-space: pre-line;
+    text-align: center;
+    padding: 0px 10px 4px;
+    margin-top: 10px;
+    font-family: 'Dancing Script', cursive;
+}
+.textLetter .contentLetter::-webkit-scrollbar{
+    display: none;
+}
+.pager{
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 4px 0 8px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: #FF6666;
+    user-select: none;
+    position: relative;
+    z-index: 150;
+}
+.pagerBtn{
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #FF6666;
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    padding: 0 0 3px;
+    cursor: pointer;
+    box-shadow: rgba(0, 0, 0, 0.2) 1px 1px 3px;
+    -webkit-tap-highlight-color: transparent;
+}
+.pagerBtn:active{
+    transform: scale(0.92);
+}
+.pagerBtn:disabled{
+    opacity: 0.3;
+    cursor: default;
+    box-shadow: none;
+}
+.fa-xmark{
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    padding: 10px; /* vùng bấm lớn hơn cho ngón tay */
+    z-index: 200;
+    color: #fff;
+    cursor: pointer;
+    font-size: 25px;
+}
+.show{
+    display: block;
+}
+.heartAnimation{
+    position: absolute;
+    width: 200px;
+    bottom: 0;
+    pointer-events: none;
+}
+.heartAnimation img{
+    width: 100%;
+}
+.mewmew1, .mewmew2{
+    position: absolute;
+    width: 90px;
+}
+.mewmew1{
+    bottom: 0;
+    left: 0;
+}
+.mewmew2{
+    bottom: 0;
+    right: 0;
+}
+.mewmew1 img, .mewmew2 img{
+    width: 100%;
+}
+
+/* ===================================================================
+   RESPONSIVE - ĐIỆN THOẠI / MÁY TÍNH BẢNG NHỎ
+   (giao diện máy tính ở trên giữ nguyên)
+   =================================================================== */
+@media (max-width: 768px){
+    /* ----- thẻ "Welcome" ----- */
+    .formInput{
+        width: min(88vw, 400px);
+    }
+    .boxHands h1{
+        font-size: 44px;
+    }
+    .boxSlider .left{ left: 5%; }
+    .boxSlider .right{ right: 5%; }
+    .listSlider{
+        width: 60%;
+        height: auto;
+        aspect-ratio: 2 / 1;
+    }
+    .boxHandsInput input{
+        font-size: 20px;
+        text-overflow: clip;
+    }
+
+    /* ----- xe + đường ----- */
+    .boxLine{
+        --car-w: min(300px, 78vw);
+        width: 100%;
+    }
+    .boxCar{
+        left: 50%;
+        margin-left: calc(var(--car-w) / -2);
+        transform: translateX(-100vw);
+        animation: carMobile 4s 1s forwards;
+    }
+    .boxCar img{
+        width: var(--car-w);
+    }
+    .heart1,.heart2,.heart3, .heart4, .heart5, .heart6{
+        left: calc(50% + var(--car-w) * 0.357);
+    }
+    .boxHeart{
+        animation: heartXMobile 4s 1s forwards;
+    }
+
+    /* ----- thư rơi ----- */
+    .letters{
+        width: 56px;
+    }
+}
+
+@keyframes carMobile{
+    0%{
+        transform: translateX(-100vw);
+    }
+    50%,100%{
+        transform: translateX(0);
+    }
+}
+@keyframes heartXMobile{
+    0%{
+        left: -100vw;
+    }
+    50%,100%{
+        left: 0;
+    }
+}
+
+/* ----- lá thư: điện thoại dọc ----- */
+@media (max-width: 768px) and (min-height: 481px){
+    .boxLetter{
+        --letter-w: min(92vw, 420px);
+        --letter-h: min(88vh, 680px);
+    }
+    .boxLetter .formLetter{
+        padding: 16px 12px;
+    }
+    .formLetter .wrapperLetter{
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .textLetter{
+        order: 1;
+        width: 100%;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .textLetter::-webkit-scrollbar{
+        display: none;
+    }
+    .textLetter h2{
+        margin-top: 10px;
+        font-size: 28px;
+    }
+    .textLetter .contentLetter{
+        font-size: clamp(17px, 4.8vw, 20px);
+        padding: 0 8px 4px;
+    }
+    .textLetter{
+        position: static; /* để hiệu ứng trái tim bám theo khung thư, không nằm trong vùng cuộn */
+    }
+    .heartAnimation{
+        position: absolute;
+        width: 180px;
+        left: 50%;
+        margin-left: -90px;
+        bottom: 0;
+        pointer-events: none;
+    }
+    .giftbox{
+        order: 2;
+        flex: none;
+        width: 100%;
+        height: 68px;
+    }
+    .giftbox .img{
+        width: 46px;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 2px;
+    }
+    .mewmew1, .mewmew2{
+        width: 52px;
+        bottom: 4px;
+    }
+    .mewmew1{ left: 8px; }
+    .mewmew2{ right: 8px; }
+}
+@supports (height: 100dvh){
+    @media (max-width: 768px) and (min-height: 481px){
+        .boxLetter{
+            --letter-h: min(88dvh, 680px);
+        }
+    }
+}
+
+/* ----- lá thư: điện thoại xoay ngang (màn hình thấp) ----- */
+@media (max-height: 480px){
+    .boxLetter{
+        --letter-w: min(860px, 94vw);
+        --letter-h: 92vh;
+    }
+    .textLetter h2{
+        margin-top: 4px;
+        font-size: 22px;
+    }
+    .pager{
+        margin: 2px 0 4px;
+    }
+    .pagerBtn{
+        width: 32px;
+        height: 32px;
+        font-size: 22px;
+    }
+    .textLetter{
+        overflow-y: auto;
+        scrollbar-width: none;
+        min-height: 0;
+    }
+    .textLetter::-webkit-scrollbar{
+        display: none;
+    }
+    .textLetter .contentLetter{
+        font-size: 18px;
+        margin-top: 4px;
+    }
+}
+@supports (height: 100dvh){
+    @media (max-height: 480px){
+        .boxLetter{
+            --letter-h: 92dvh;
+        }
+    }
+}
+
+/* ----- chỉ dẫn "chạm vào lá thư" khi thư đang rơi ----- */
+.letterHint{
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    z-index: 900;
+    display: none;
+    width: max-content;
+    max-width: 92vw;
+    padding: 10px 18px;
+    border-radius: 22px;
+    background: rgba(234, 76, 137, 0.94);
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 3px 8px;
+}
+.letterHint.visible{
+    display: block;
+    animation: hintPulse 1.6s ease-in-out infinite;
+}
+@keyframes hintPulse{
+    0%, 100%{
+        transform: translateX(-50%) scale(1);
+    }
+    50%{
+        transform: translateX(-50%) scale(1.06);
+    }
+}
